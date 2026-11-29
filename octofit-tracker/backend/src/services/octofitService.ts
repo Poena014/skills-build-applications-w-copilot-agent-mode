@@ -33,6 +33,7 @@ export async function createActivity(input: unknown) {
     User.findById(body.userId).lean(),
     Team.findById(body.teamId).lean(),
   ]);
+  // Reject missing references before creating an activity with orphaned IDs.
   if (!user) throw httpError(404, 'User not found');
   if (!team) throw httpError(404, 'Team not found');
 
