@@ -8,6 +8,7 @@ export default function Workouts() {
   const [error, setError] = useState('');
 
   useEffect(() => {
+    // The email is a route segment, so encode it before requesting suggestions.
     getJson<{ suggestions: Workout[] }>(`/api/workouts/suggestions/${encodeURIComponent('mona@example.com')}`)
       .then((data) => setSuggestions(data.suggestions))
       .catch(() => setError('Unable to load workout suggestions.'));
